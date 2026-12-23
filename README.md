@@ -36,9 +36,13 @@ The page opens when it is ready. Use the arrow keys to move, then **Save this ca
 
 ## Share on X (Twitter)
 
-Choose **Share on X (Twitter)** to open an editable draft in a new tab. This sends X your summary caption (AI percentage, reporting period, commit count, streak and latest night time if available) and the GitHub link. You decide whether to post.
+Choose **Share on X (Twitter)** and keep the tab visible while the browser records all cards into one silent 1080×1350 video. Review the preview for names and any details shown by `--reveal`.
 
-To include an image, choose **Save this card** first and attach the PNG to your draft. Check the card for your name and any details shown with `--reveal` before sharing.
+- **Share video + text** appears on supported devices. Choose X and check the caption and attachment before posting. If your app drops the text, use **Copy caption** on the report.
+- On desktop, save the MP4, then **Open X draft** and attach the video. The draft link sends X the caption and project link. It cannot attach a local file automatically.
+- Export format depends on your browser. If you get WebM, try a browser with MP4 recording support.
+
+Recording runs locally and nothing is posted automatically.
 
 ## What it leaves out of the page
 

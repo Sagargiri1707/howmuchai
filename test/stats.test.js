@@ -67,3 +67,11 @@ test('Twitter draft contains only the caption and project link', () => {
   assert.equal(url.origin + url.pathname, 'https://twitter.com/intent/tweet');
   assert.deepEqual([...url.searchParams], [['text', caption], ['url', 'https://github.com/Sagargiri1707/howmuchai']]);
 });
+
+test('video sharing uses the full report and keeps the export local', () => {
+  const html = page([], { year: 2026, caption: 'My year' });
+  assert.match(html, /media-src blob:/);
+  assert.match(html, /<video controls playsinline/);
+  assert.match(html, /files:\[movie\],text:DATA.caption/);
+  assert.doesNotMatch(html, /autoplay|fetch\(/);
+});
