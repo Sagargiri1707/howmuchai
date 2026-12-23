@@ -1,0 +1,16 @@
+{
+  "name": "howmuchai",
+  "version": "1.0.0",
+  "description": "How much of your git year did AI co-author? Reads local history, makes cards you can share, uploads nothing.",
+  "type": "module",
+  "bin": { "howmuchai": "bin/howmuchai.js" },
+  "files": ["bin", "src"],
+  "engines": { "node": ">=20.11" },
+  "scripts": { "start": "node bin/howmuchai.js", "test": "node --test", "demo": "node docs/demo.js" },
+  "keywords": ["git", "ai", "co-authored-by", "claude-code", "copilot", "codex", "cursor", "wrapped", "year-in-review", "cli"],
+  "author": "Sagar Giri",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Sagargiri1707/howmuchai.git" },
+  "bugs": "https://github.com/Sagargiri1707/howmuchai/issues",
+  "homepage": "https://github.com/Sagargiri1707/howmuchai#readme"
+}
