@@ -58,3 +58,12 @@ test('says when local history starts after January', () => {
   assert.match(caption(share('2026-09-24T10:00:00Z')), /since September 24\./);
   assert.match(caption(share('2026-01-05T10:00:00Z')), /in 2026\./);
 });
+
+test('Twitter draft contains only the caption and project link', () => {
+  const caption = '28% & #code\nWhat’s yours? + 🚀';
+  const html = page([], { year: 2026, caption });
+  const [, href] = html.match(/<a href="([^"]+)" target="_blank" rel="noopener noreferrer"/);
+  const url = new URL(href.replaceAll('&#38;', '&'));
+  assert.equal(url.origin + url.pathname, 'https://twitter.com/intent/tweet');
+  assert.deepEqual([...url.searchParams], [['text', caption], ['url', 'https://github.com/Sagargiri1707/howmuchai']]);
+});

@@ -1,6 +1,9 @@
 import { esc } from './cards.js';
 
 export function page(cards, { year, caption }) {
+  const tweet = new URL('https://twitter.com/intent/tweet');
+  tweet.searchParams.set('text', caption);
+  tweet.searchParams.set('url', 'https://github.com/Sagargiri1707/howmuchai');
   const json = JSON.stringify({ year, caption }).replace(/</g, '\\u003c');
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,7 +14,7 @@ ${cards.map((c, i) => `<section id="${c.id}" data-ground="${c.ground}" data-ink=
 </main>
 <nav aria-label="Cards">${cards.map((c, i) => `<button data-go="${i}" aria-label="${esc(c.label)}"><i></i></button>`).join('')}</nav>
 <footer><div><button id="prev">Back</button><button id="next">Next</button></div>
-<div><button id="copy">Copy caption</button><button id="all">Save all</button><button id="save">Save this card</button></div></footer>
+<div><a href="${esc(tweet.href)}" target="_blank" rel="noopener noreferrer" title="Review your caption on X before posting">Share on X (Twitter)</a><button id="copy">Copy caption</button><button id="all">Save all</button><button id="save">Save this card</button></div></footer>
 <p id="status" role="status"></p>
 <script>const DATA=${json};${CLIENT}</script></body></html>`;
 }
@@ -21,20 +24,22 @@ const CSS = `
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:16px;background:var(--ground);color:var(--ink);font:500 16px/1.3 'Helvetica Neue',Helvetica,Arial,sans-serif;transition:background .35s}
-nav{grid-row:1;display:flex;gap:4px;width:min(100%,560px);margin:auto}
+nav{grid-row:1;display:flex;gap:4px;width:min(100%,760px);margin:auto}
 nav button{flex:1;height:24px;padding:10px 0;border:0;background:none;cursor:pointer}
 nav i{display:block;height:4px;background:currentColor;opacity:.25}
 nav [aria-current] i,nav .past i{opacity:1}
 main{grid-row:2;min-height:0;display:grid;place-items:center}
 section{height:100%;width:100%;min-height:0;display:grid;place-items:center}
 section svg{display:block;max-width:100%;max-height:100%;width:auto;height:100%;min-height:0}
-footer{grid-row:3;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;width:min(100%,560px);margin:auto}
+footer{grid-row:3;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;width:min(100%,760px);margin:auto}
 footer div{display:flex;gap:8px;flex-wrap:wrap}
 button{font:inherit;color:inherit}
-footer button{min-height:40px;padding:0 14px;border:1.5px solid;background:none;border-radius:4px;cursor:pointer}
-footer button:hover,#save{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+footer a{display:inline-flex;align-items:center;text-decoration:none}
+footer button,footer a{min-height:40px;padding:0 14px;border:1.5px solid;background:none;border-radius:4px;cursor:pointer}
+footer button:hover,footer a:hover,#save{background:var(--ink);color:var(--ground);border-color:var(--ink)}
 footer button:disabled{opacity:.4;cursor:default;background:none;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:750px){footer,footer div{justify-content:center}footer button,footer a{padding:0 9px;font-size:14px}}
 #status{position:fixed;left:50%;top:44px;transform:translateX(-50%);margin:0;padding:8px 14px;background:var(--ink);color:var(--ground);border-radius:4px}
 #status:empty{display:none}
 @media (prefers-reduced-motion:no-preference){

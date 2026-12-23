@@ -6,7 +6,7 @@
 npx howmuchai
 ```
 
-It reads every repo on your machine, counts each commit once, and turns the answer into cards you can post. Nothing is uploaded.
+It reads every repo on your machine, counts each commit once, and turns the answer into cards you can post. The scan runs locally.
 
 <p>
 <img src="docs/ai.png" width="32%" alt="Pink card showing the share of commits co-authored by AI as a field of squares">
@@ -33,6 +33,12 @@ The page opens when it is ready. Use the arrow keys to move, then **Save this ca
 | `--name Sam` | Changes the name on the cards. `--name ""` removes it |
 | `--reveal` | Allows your top repo and file name on the cards |
 | `--json` | Prints the numbers instead |
+
+## Share on X (Twitter)
+
+Choose **Share on X (Twitter)** to open an editable draft in a new tab. This sends X your summary caption (AI percentage, reporting period, commit count, streak and latest night time if available) and the GitHub link. You decide whether to post.
+
+To include an image, choose **Save this card** first and attach the PNG to your draft. Check the card for your name and any details shown with `--reveal` before sharing.
 
 ## What it leaves out of the page
 
